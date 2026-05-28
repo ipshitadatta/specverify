@@ -160,3 +160,56 @@ def save_coverage():
 # Save at end
 import atexit
 atexit.register(save_coverage)
+
+
+# === AGENT GENERATED TEST ===
+
+@cocotb.test()
+async def test_missed_bins(dut):
+    await cocotb.start_soon(cocotb.clock.Clock(dut.clk, 10, units="ns").start())
+    dut.rst_n.value = 0
+    await cocotb.triggers.ClockCycles(dut.clk, 5)
+    dut.rst_n.value = 1
+    dut.start.value = 1
+    await cocotb.triggers.ClockCycles(dut.clk, 1)
+    dut.start.value = 0
+    await cocotb.triggers.ClockCycles(dut.clk, 1)
+    coverage_dict = {'idle_visited': True, 'start_triggered': True, 'transfer_started': False, 'done_asserted': False, 'reset_tested': True}
+    while not coverage_dict['transfer_started']:
+        await cocotb.triggers.ClockCycles(dut.clk, 1)
+        if dut.transfer_started.value:
+            coverage_dict['transfer_started'] = True
+    while not coverage_dict['done_asserted']:
+        await cocotb.triggers.ClockCycles(dut.clk, 1)
+        if dut.done.value:
+            coverage_dict['done_asserted'] = True
+    assert coverage_dict['transfer_started']
+    assert coverage_dict['done_asserted']
+    coverage_dict['idle_visited'] = False
+    coverage_dict['start_triggered'] = False
+    coverage_dict['reset_tested'] = False
+
+
+# === AGENT GENERATED TEST ===
+
+@cocotb.test()
+async def test_missed_bins(dut):
+    await cocotb.start_soon(cocotb.clock@dut.clk)
+    dut.rst_n <= 0
+    await cocotb.triggers.ClockCycles(dut.clk, 5)
+    dut.rst_n <= 1
+    await cocotb.triggers.ClockCycles(dut.clk, 5)
+    dut.start <= 1
+    await cocotb.triggers.ClockCycles(dut.clk, 1)
+    dut.start <= 0
+    await cocotb.triggers.ClockCycles(dut.clk, 10)
+    assert dut.transfer_started == 1
+    await cocotb.triggers.ClockCycles(dut.clk, 10)
+    assert dut.done_asserted == 1
+    coverage = {
+        'idle_visited': True,
+        'start_triggered': True,
+        'transfer_started': True,
+        'done_asserted': True,
+        'reset_tested': True
+    }

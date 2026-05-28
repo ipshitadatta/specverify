@@ -1,8 +1,11 @@
 <testsuites name="results">
   <testsuite name="all" package="all">
-    <property name="random_seed" value="1779952554" />
-    <testcase name="test_idle" classname="test_i2c" file="/home/ipshi/specverify/output/test_i2c.py" lineno="105" time="0.0013608932495117188" sim_time_ns="20.0" ratio_time="14696.229852838122" />
-    <testcase name="test_start" classname="test_i2c" file="/home/ipshi/specverify/output/test_i2c.py" lineno="115" time="0.0006425380706787109" sim_time_ns="29.999999999999996" ratio_time="46689.84044526901" />
-    <testcase name="test_transfer" classname="test_i2c" file="/home/ipshi/specverify/output/test_i2c.py" lineno="129" time="0.0009200572967529297" sim_time_ns="200.0" ratio_time="217377.7662606893" />
+    <property name="random_seed" value="1779956432" />
+    <testcase name="test_idle" classname="test_i2c" file="/home/ipshi/specverify/output/test_i2c.py" lineno="105" time="0.0007500648498535156" sim_time_ns="20.0" ratio_time="26664.361093452004" />
+    <testcase name="test_start" classname="test_i2c" file="/home/ipshi/specverify/output/test_i2c.py" lineno="115" time="0.000499725341796875" sim_time_ns="29.999999999999996" ratio_time="60032.97709923663" />
+    <testcase name="test_transfer" classname="test_i2c" file="/home/ipshi/specverify/output/test_i2c.py" lineno="129" time="0.0005228519439697266" sim_time_ns="200.0" ratio_time="382517.4646602827" />
+    <testcase name="test_missed_bins" classname="test_i2c" file="/home/ipshi/specverify/output/test_i2c.py" lineno="195" time="0.0002372264862060547" sim_time_ns="0.0" ratio_time="0.0">
+      <failure error_type="TypeError" error_msg="unsupported operand type(s) for @: 'module' and 'LogicObject'" />
+    </testcase>
   </testsuite>
 </testsuites>
